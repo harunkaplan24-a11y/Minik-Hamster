@@ -205,7 +205,8 @@ class Hamster(QWidget):
             outfit=self.outfit,
             mustache=self.mustache,
             frame=self.frame,
-            food=self.food
+            food=self.food,
+            tapping=self.hungry and self.frame < self.tap_until
         )
         renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
         painter = QPainter(self)
