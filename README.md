@@ -1,22 +1,16 @@
 # Minik Hamster 🐹
 
-Windows masaüstünde görev çubuğunun hemen üstünde dolaşan sevimli hamster.
+Android sürümü üzerinde çalışılıyor. Windows masaüstü sürümünden ayrı bir Android uygulaması olarak hazırlanır.
+
+## Android APK
+GitHub Actions içindeki **Build Android APK** iş akışı, Android debug APK dosyasını oluşturur. Başarılı derlemeden sonra Actions > ilgili çalışma > Artifacts bölümünden `Minik-Hamster-Android-APK` indirilebilir.
+
+Android uygulaması ekran üstü gösterim izni ister. İzin verildikten sonra hamster diğer uygulamaların üzerinde küçük bir pencere olarak görünür.
 
 ## Özellikler
-- Masaüstünde küçük ve şeffaf bir pencere olarak görünür.
-- Sol tıklayınca heyecanlanır.
-- Sağ tık menüsünden farklı yiyecekler seçilebilir.
-- Besleyince sevinir; **Vazgeç** seçilince 1 dakika küsüp hareketsiz kalır.
-- Hamster sürüklenerek taşınabilir.
-- Sağ tık menüsünden kapatılabilir.
+- Ekran üstü hamster penceresi
+- Animasyonlu hareket denemesi
+- Acıkma ve besleme akışı
+- Bildirim ile arka plan hizmeti
 
-## Çalıştırma
-Python 3.10+ kurulu olmalı.
-
-```bat
-pip install -r requirements.txt
-python main.py
-```
-
-## EXE oluşturma
-`build.bat` dosyasına çift tıklayın. EXE, `dist` klasörüne oluşturulur.
+Karakter çizimi ve aksesuar sistemi ilk Android prototipinden sonra geliştirilecektir.
