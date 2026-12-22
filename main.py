@@ -22,6 +22,9 @@ class Hamster(QWidget):
 
         self.mood = "normal"
         self.food = ""
+        self.hat = "Yok"
+        self.outfit = "Yok"
+        self.mustache = "Yok"
         self.frame = 0
         self.mood_until = 0
         self.dragging = False
@@ -122,6 +125,10 @@ class Hamster(QWidget):
         else:
             self.update()
 
+    def set_accessory(self, kind, value):
+        setattr(self, kind, value)
+        self.update()
+
     def feed(self, food):
         self.food = food
         self.hungry = False
@@ -143,6 +150,19 @@ class Hamster(QWidget):
         for food in FOODS:
             act = feed_menu.addAction(food)
             act.triggered.connect(lambda checked=False, f=food: self.feed(f))
+        dress_menu = menu.addMenu("🎩 Süsle")
+        hats = dress_menu.addMenu("Şapkalar")
+        for hat in ["Yok", "🎅 Yılbaşı şapkası", "Silindir şapka", "Kovboy şapkası", "Bere", "Taç"]:
+            act = hats.addAction(hat)
+            act.triggered.connect(lambda checked=False, h=hat: self.set_accessory("hat", h))
+        clothes = dress_menu.addMenu("Kıyafetler")
+        for outfit in ["Yok", "Kırmızı atkı", "Papyon", "Mavi kazak", "Pelerin", "Yılbaşı kostümü"]:
+            act = clothes.addAction(outfit)
+            act.triggered.connect(lambda checked=False, o=outfit: self.set_accessory("outfit", o))
+        mustaches = dress_menu.addMenu("Komik bıyıklar")
+        for mustache in ["Yok", "Kıvrık bıyık", "Kalın bıyık", "Dedem bıyığı", "Minik bıyık"]:
+            act = mustaches.addAction(mustache)
+            act.triggered.connect(lambda checked=False, m=mustache: self.set_accessory("mustache", m))
         menu.addSeparator()
         no = menu.addAction("Vazgeç")
         no.triggered.connect(self.refuse)
@@ -221,6 +241,81 @@ class Hamster(QWidget):
         p.setPen(Qt.NoPen)
         p.setBrush(QColor("#d77f82"))
         p.drawEllipse(72, 73, 9, 7)
+
+        # Komik bıyık seçenekleri
+        if self.mustache != "Yok":
+            p.setPen(QPen(QColor("#49352c"), 4 if self.mustache == "Kalın bıyık" else 2))
+            if self.mustache == "Kıvrık bıyık":
+                p.drawArc(55, 74, 24, 15, 200 * 16, 145 * 16)
+                p.drawArc(75, 74, 24, 15, 195 * 16, 145 * 16)
+                p.drawLine(57, 82, 52, 77)
+                p.drawLine(97, 82, 102, 77)
+            elif self.mustache == "Dedem bıyığı":
+                p.drawArc(54, 77, 29, 13, 185 * 16, 170 * 16)
+                p.drawArc(73, 77, 29, 13, 185 * 16, 170 * 16)
+            elif self.mustache == "Minik bıyık":
+                p.drawLine(65, 82, 86, 82)
+            else:
+                p.drawArc(54, 77, 30, 15, 185 * 16, 170 * 16)
+                p.drawArc(72, 77, 30, 15, 185 * 16, 170 * 16)
+
+        # Kıyafetler
+        if self.outfit == "Kırmızı atkı":
+            p.setPen(QPen(QColor("#b52b35"), 8, Qt.SolidLine, Qt.RoundCap))
+            p.drawLine(45, 94, 105, 94)
+            p.drawLine(91, 95, 86, 111)
+        elif self.outfit == "Papyon":
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#b52b35"))
+            p.drawPolygon([QPoint(70, 91), QPoint(59, 85), QPoint(59, 97)])
+            p.drawPolygon([QPoint(81, 91), QPoint(92, 85), QPoint(92, 97)])
+            p.setBrush(QColor("#f0c34e"))
+            p.drawEllipse(68, 87, 15, 9)
+        elif self.outfit in ("Mavi kazak", "Yılbaşı kostümü"):
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#477eb5") if self.outfit == "Mavi kazak" else QColor("#b52b35"))
+            p.drawRoundedRect(39, 91, 76, 19, 8, 8)
+            p.setPen(QPen(QColor("#ffffff"), 2))
+            if self.outfit == "Yılbaşı kostümü":
+                p.drawLine(77, 93, 77, 108)
+                p.drawLine(45, 100, 109, 100)
+        elif self.outfit == "Pelerin":
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#7b3fa1"))
+            p.drawPolygon([QPoint(35, 80), QPoint(25, 111), QPoint(120, 111), QPoint(111, 80)])
+
+        # Şapkalar
+        if self.hat == "🎅 Yılbaşı şapkası":
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#c92d38"))
+            p.drawPolygon([QPoint(39, 35), QPoint(72, 2), QPoint(108, 35)])
+            p.setBrush(QColor("#ffffff"))
+            p.drawRoundedRect(35, 32, 78, 9, 4, 4)
+            p.drawEllipse(66, 0, 13, 13)
+        elif self.hat == "Silindir şapka":
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#292929"))
+            p.drawRoundedRect(53, 5, 47, 34, 5, 5)
+            p.drawRect(45, 34, 63, 6)
+            p.setBrush(QColor("#b52b35"))
+            p.drawRect(54, 29, 45, 5)
+        elif self.hat == "Kovboy şapkası":
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#9a6337"))
+            p.drawEllipse(35, 26, 82, 15)
+            p.drawRoundedRect(54, 10, 45, 25, 8, 8)
+            p.setBrush(QColor("#d9ad62"))
+            p.drawRect(56, 29, 41, 4)
+        elif self.hat == "Bere":
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor("#4d8b65"))
+            p.drawPie(40, 7, 75, 48, 0, 180 * 16)
+            p.drawRoundedRect(39, 34, 78, 8, 4, 4)
+            p.drawEllipse(72, 3, 12, 12)
+        elif self.hat == "Taç":
+            p.setPen(QPen(QColor("#b88719"), 2))
+            p.setBrush(QColor("#f2c94c"))
+            p.drawPolygon([QPoint(45, 35), QPoint(49, 13), QPoint(65, 27), QPoint(76, 7), QPoint(88, 27), QPoint(105, 13), QPoint(109, 35)])
 
         if self.mood == "happy":
             p.setPen(QPen(QColor("#e0a52d"), 3))
