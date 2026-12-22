@@ -1,6 +1,6 @@
 import html
 
-def build_hamster_svg(mood="normal", hat="Yok", outfit="Yok", mustache="Yok", frame=0, food=""):
+def build_hamster_svg(mood="normal", hat="Yok", outfit="Yok", mustache="Yok", frame=0, food="", tapping=False):
     """A layered, softly shaded hamster illustration; accessories are independent layers."""
     blink = (frame % 115) in (0, 1, 2)
     eyes = (
@@ -49,6 +49,18 @@ def build_hamster_svg(mood="normal", hat="Yok", outfit="Yok", mustache="Yok", fr
             moustache_svg = '<path d="M145 190 Q160 184 175 190" stroke="#493027" stroke-width="5" stroke-linecap="round"/>'
         else:
             moustache_svg = f'<path d="M158 190 Q136 180 119 192 Q108 202 98 189 Q116 220 151 201 L160 196 L169 201 Q204 220 222 189 Q212 202 201 192 Q184 180 162 190" fill="#493027" stroke="#2f201c" stroke-width="{width}"/>'
+    # Ön patiler: normalde gövdenin önünde durur; acıkınca sağ pati havaya kalkıp masaya vurur.
+    paw_lift = (frame % 18) if tapping else 0
+    paw_y = 0
+    if tapping:
+        paw_y = -abs(12 - paw_lift) * 1.25
+    paw_svg = f"""
+      <ellipse cx="105" cy="278" rx="24" ry="16" fill="#f2d4b2" stroke="#b77b4b" stroke-width="3"/>
+      <ellipse cx="215" cy="{278 + paw_y:.1f}" rx="25" ry="17" fill="#f7dfc3" stroke="#b77b4b" stroke-width="3"/>
+      <path d="M202 {279 + paw_y:.1f} q5 7 10 0 M214 {281 + paw_y:.1f} q5 7 10 0 M226 {279 + paw_y:.1f} q5 7 10 0"
+            fill="none" stroke="#d49a9a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M95 280 q5 7 10 0 M107 282 q5 7 10 0" fill="none" stroke="#d49a9a" stroke-width="2.5" stroke-linecap="round"/>
+    """
     label = html.escape(food) if food else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="320" height="340" viewBox="0 0 320 340">
     <defs>
@@ -82,6 +94,7 @@ def build_hamster_svg(mood="normal", hat="Yok", outfit="Yok", mustache="Yok", fr
     </g>
     {moustache_svg}
     {clothes_svg}
+    {paw_svg}
     {hat_svg}
     <text x="160" y="332" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#8b6248">{label}</text>
     </svg>'''
