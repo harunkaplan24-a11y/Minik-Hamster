@@ -36,6 +36,8 @@ class Hamster(QWidget):
         self.hunger_frames = 0
         self.last_alert_frame = 0
         self.tap_until = 0
+        self.walk_direction = 1
+        self.walk_tick = 0
 
         self.tray = QSystemTrayIcon(self)
         self.tray.setIcon(self.style().standardIcon(QStyle.SP_ComputerIcon))
@@ -116,10 +118,17 @@ class Hamster(QWidget):
         if self.mood in ("sulk", "happy") and self.frame >= self.mood_until:
             self.mood = "hungry" if self.hungry else "normal"
 
-        if self.mood == "normal" and not self.hidden_by_user and self.frame % 3 == 0:
-            self.xpos += random.choice([-2, -1, 0, 1, 2])
-            self.xpos = max(0, min(self.screen_rect.width() - self.width(), self.xpos))
-            self.move(self.xpos, self.ypos)
+        if self.mood == "normal" and not self.hidden_by_user:
+            # Rastgele sıçramak yerine küçük adımlarla yürür; ekrana gelince yön değiştirir.
+            self.walk_tick += 1
+            if self.walk_tick % 2 == 0:
+                self.xpos += self.walk_direction * 1.6
+                min_x = self.screen_rect.x()
+                max_x = min_x + self.screen_rect.width() - self.width()
+                if self.xpos <= min_x or self.xpos >= max_x:
+                    self.walk_direction *= -1
+                    self.xpos = max(min_x, min(max_x, self.xpos))
+                self.move(round(self.xpos), self.ypos)
 
         # Acıkınca küçük bir patiyle ekrana vuruyormuş gibi hareket eder.
         if self.hungry and self.frame < self.tap_until:
