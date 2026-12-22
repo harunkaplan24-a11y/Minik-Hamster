@@ -147,7 +147,7 @@ class Hamster(QWidget):
         no = menu.addAction("Vazgeç")
         no.triggered.connect(self.refuse)
         menu.addSeparator()
-        hide_action = menu.addAction("Arka plana gizle")
+        hide_action = menu.addAction("Kapat")
         hide_action.triggered.connect(self.hide_pet)
         menu.exec(event.globalPos())
 
